@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EventSphere | Responsive College Event Management Website</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="aurora">
+
+  <!-- Top Scroll Progress Hairline -->
+  <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Top-Center Morphing Dynamic Island -->
+  <div id="dynamicIsland" class="dynamic-island" role="status" aria-live="polite">
+    <span class="island-dot" id="islandDot"></span>
+    <span id="islandMsg">EventSphere Ready</span>
+  </div>
+
+  <!-- Ambient Backdrop (Adapts to White Aurora / White / Black) -->
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="aurora-orb orb-1"></div>
+    <div class="aurora-orb orb-2"></div>
+    <div class="aurora-orb orb-3"></div>
+    <div class="aurora-orb orb-4"></div>
+    <div class="ambient-grain"></div>
+  </div>
+
+  <!-- Main App Shell (Scales back smoothly for iOS Sheet Depth when modals open) -->
+  <div id="appShell" class="app-shell">
+
+    <!-- Floating iOS 26 Liquid Glass Navbar -->
+    <div class="nav-wrapper sticky-top pt-3 px-3">
+      <nav id="mainNav" class="navbar navbar-expand-lg liquid-nav container rounded-pill px-3 px-lg-4 py-2">
+        <a class="navbar-brand fw-bold d-flex align-items-center gap-2 brand-link" href="#">
+          <span class="brand-badge">
+            <i class="bi bi-calendar2-event-fill"></i>
+          </span>
+          <span>EventSphere</span>
+        </a>
+
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-label="Toggle navigation">
+          <i class="bi bi-list fs-4 nav-toggler-icon-custom"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navMenu">
+          <ul class="navbar-nav mx-auto align-items-lg-center gap-1 mt-3 mt-lg-0">
+            <li class="nav-item"><a class="nav-link px-3" href="#events">Events</a></li>
+            <li class="nav-item"><a class="nav-link px-3" href="#schedule">Schedule</a></li>
+            <li class="nav-item"><a class="nav-link px-3" href="#highlights">Highlights</a></li>
+          </ul>
+
+          <div class="d-flex flex-wrap align-items-center gap-2 mt-3 mt-lg-0">
+            <!-- 3-Option Flagship Theme Pill Switcher -->
+            <div class="theme-pill-switcher" id="themeSwitcher" role="tablist" aria-label="Theme Mode">
+              <div class="theme-pill-thumb" id="themeThumb" aria-hidden="true"></div>
+              <button type="button" class="theme-opt active" data-theme-target="aurora">
+                <span class="aurora-mini-dot"></span> Aurora
+              </button>
+              <button type="button" class="theme-opt" data-theme-target="white">White</button>
+              <button type="button" class="theme-opt" data-theme-target="black">Black</button>
+            </div>
+
+            <button class="btn btn-liquid-primary btn-sm rounded-pill px-3 py-2 d-inline-flex align-items-center gap-2 magnetic"
+                    data-bs-toggle="offcanvas" data-bs-target="#myEventsDrawer" type="button">
+              <i class="bi bi-ticket-perforated-fill"></i>
+              <span>My Events</span>
+              <span id="myEventsBadge" class="count-pill">0</span>
+            </button>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Hero Section -->
+    <header class="hero-section py-5">
+      <div class="container py-3 py-lg-5">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7">
+            <div class="liquid-badge d-inline-flex align-items-center gap-2 mb-3 reveal-z">
+              <span class="live-dot"></span>
+              <span>SRM TRP Engineering College • <strong>Saravanapriyan K</strong></span>
+            </div>
+
+            <h1 class="display-4 fw-bold hero-title mb-3">
+              <span class="split-line"><span>Discover &amp; Manage</span></span>
+              <span class="split-line"><span class="hero-accent">Campus Events.</span></span>
+            </h1>
+
+            <p class="lead text-muted-glass mb-4 pe-lg-4 reveal-z">
+              Explore technical symposiums, hackathons, cultural fests, and workshops. Reserve seats in one tap, follow the 2-day live schedule, and generate printable Apple Wallet–style Event Entry Tickets.
+            </p>
+
+            <div class="d-flex flex-wrap gap-3 reveal-z">
+              <a href="#events" class="btn btn-liquid-primary btn-lg rounded-pill px-4 magnetic ripple-btn">
+                Explore Events <i class="bi bi-arrow-right ms-1"></i>
+              </a>
+              <button class="btn btn-liquid-clear btn-lg rounded-pill px-4 magnetic ripple-btn"
+                      data-bs-toggle="modal" data-bs-target="#hostEventModal" type="button">
+                <i class="bi bi-plus-circle me-1"></i> Host an Event
+              </button>
+            </div>
+          </div>
+
+          <!-- Strictly Contained TECHSPHERE '26 Countdown + Bento Stats -->
+          <div class="col-lg-5 reveal-z">
+            <div class="liquid-tile rim-trace tilt-card p-4 mb-3">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="eyebrow-tag mb-0">FLAGSHIP SYMPOSIUM</span>
+                <span class="mini-pill">Dec 18, 2026</span>
+              </div>
+              <h4 class="fw-bold mb-1">TECHSPHERE &rsquo;26</h4>
+              <p class="small text-muted-glass mb-3">National-Level Annual Technical &amp; Cultural Fest</p>
+
+              <!-- Strictly Contained 4-Unit Countdown Grid -->
+              <div class="countdown-grid" aria-label="TECHSPHERE '26 Countdown">
+                <div class="cd-unit">
+                  <div class="cd-num" id="cdDays">00</div>
+                  <div class="cd-label">DAYS</div>
+                </div>
+                <div class="cd-unit">
+                  <div class="cd-num" id="cdHours">00</div>
+                  <div class="cd-label">HRS</div>
+                </div>
+                <div class="cd-unit">
+                  <div class="cd-num" id="cdMins">00</div>
+                  <div class="cd-label">MINS</div>
+                </div>
+                <div class="cd-unit">
+                  <div class="cd-num" id="cdSecs">00</div>
+                  <div class="cd-label">SECS</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4 Control Center Bento Stat Tiles -->
+            <div class="row g-3">
+              <div class="col-6">
+                <div class="liquid-tile rim-trace tilt-card p-3 text-center h-100">
+                  <div class="bento-icon mx-auto mb-2"><i class="bi bi-calendar-check-fill"></i></div>
+                  <div class="fs-4 fw-bold" id="statTotalEvents">6</div>
+                  <div class="small text-muted-glass">Live Events</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="liquid-tile rim-trace tilt-card p-3 text-center h-100">
+                  <div class="bento-icon mx-auto mb-2"><i class="bi bi-people-fill"></i></div>
+                  <div class="fs-4 fw-bold" id="statParticipants">640+</div>
+                  <div class="small text-muted-glass">Participants</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="liquid-tile rim-trace tilt-card p-3 text-center h-100">
+                  <div class="bento-icon mx-auto mb-2"><i class="bi bi-heart-fill"></i></div>
+                  <div class="fs-4 fw-bold" id="statSaved">0</div>
+                  <div class="small text-muted-glass">Saved Events</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="liquid-tile rim-trace tilt-card p-3 text-center h-100">
+                  <div class="bento-icon mx-auto mb-2"><i class="bi bi-ticket-detailed-fill"></i></div>
+                  <div class="fs-4 fw-bold" id="statRegistered">0</div>
+                  <div class="small text-muted-glass">My Tickets</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Events Directory Section -->
+    <section id="events" class="py-5">
+      <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4 gap-3 reveal-z">
+          <div>
+            <span class="eyebrow-tag">UPCOMING LINEUP</span>
+            <h2 class="fw-bold section-title mb-1">Campus Events</h2>
+            <p class="text-muted-glass mb-0">Filter by category, bookmark favorites, or register for an instant Digital Entry Ticket.</p>
+          </div>
+          <div class="liquid-search-wrap">
+            <i class="bi bi-search"></i>
+            <input type="text" id="eventSearch" class="liquid-search-input" placeholder="Search hackathons, AI, music, sports..." autocomplete="off" />
+          </div>
+        </div>
+
+        <!-- Elastic Sliding Category Segmented Control -->
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4 reveal-z">
+          <div class="liquid-segmented" id="categoryFilters" role="tablist">
+            <div class="segment-thumb" id="catThumb" aria-hidden="true"></div>
+            <button type="button" class="segment-btn active" data-category="All">All</button>
+            <button type="button" class="segment-btn" data-category="Technical">Technical</button>
+            <button type="button" class="segment-btn" data-category="Workshop">Workshop</button>
+            <button type="button" class="segment-btn" data-category="Cultural">Cultural</button>
+            <button type="button" class="segment-btn" data-category="Sports">Sports</button>
+          </div>
+          <span id="eventCountLabel" class="small text-muted-glass"></span>
+        </div>
+
+        <!-- Events Grid -->
+        <div class="row g-4" id="eventsContainer"></div>
+      </div>
+    </section>
+
+    <!-- 2-Day Interactive Symposium Schedule -->
+    <section id="schedule" class="py-5">
+      <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4 gap-3 reveal-z">
+          <div>
+            <span class="eyebrow-tag">TIMETABLE</span>
+            <h2 class="fw-bold section-title mb-1">TECHSPHERE &rsquo;26 Schedule</h2>
+            <p class="text-muted-glass mb-0">Switch seamlessly between Day 1 and Day 2 sessions.</p>
+          </div>
+
+          <div class="liquid-segmented" id="scheduleTabs" role="tablist">
+            <div class="segment-thumb" id="schedThumb" aria-hidden="true"></div>
+            <button type="button" class="segment-btn active" data-day="day1">Day 1 • Dec 18</button>
+            <button type="button" class="segment-btn" data-day="day2">Day 2 • Dec 19</button>
+          </div>
+        </div>
+
+        <div class="row g-3" id="scheduleContainer"></div>
+      </div>
+    </section>
+
+    <!-- Highlights / SDG Spotlight -->
+    <section id="highlights" class="py-5">
+      <div class="container reveal-z">
+        <div class="liquid-tile rim-trace p-4 p-lg-5">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-8">
+              <span class="mini-pill mb-3 d-inline-flex align-items-center gap-2">
+                <i class="bi bi-stars"></i> Paperless Smart Campus • UN SDG 9.5 Aligned
+              </span>
+              <h2 class="fw-bold mb-3">Built for Seamless Student Participation</h2>
+              <p class="text-muted-glass mb-0">
+                EventSphere replaces scattered posters and paper sign-up sheets with one responsive portal—featuring real-time seat counters, bookmarking, student-hosted event proposals, and printable QR-ready Digital Event Entry Tickets.
+              </p>
+            </div>
+            <div class="col-lg-4">
+              <div class="liquid-subtile p-4">
+                <div class="fw-semibold mb-2 d-flex align-items-center gap-2">
+                  <i class="bi bi-shield-check"></i> Key Capabilities
+                </div>
+                <ul class="list-unstyled small text-muted-glass mb-0 d-flex flex-column gap-2">
+                  <li><i class="bi bi-check2 me-2"></i>Live seat availability &amp; instant RSVP</li>
+                  <li><i class="bi bi-check2 me-2"></i>Printable Apple Wallet–style Entry Pass</li>
+                  <li><i class="bi bi-check2 me-2"></i>Persistent local storage &amp; 3 OS themes</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-5 mt-4 border-top border-liquid">
+      <div class="container text-center">
+        <p class="mb-1 fw-bold">EventSphere — Responsive College Event Management Website</p>
+        <p class="mb-1 small text-muted-glass">
+          Designed &amp; Developed by <strong>Saravanapriyan K</strong> • Course: 2611CSSJ102 (Web Essentials)
+        </p>
+        <p class="mb-0 small text-muted-glass opacity-75">
+          SRM TRP Engineering College, Tiruchirappalli • AY 2026–2027
+        </p>
+      </div>
+    </footer>
+  </div><!-- /#appShell -->
+
+  <!-- Event Details Modal -->
+  <div class="modal fade" id="detailsModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content liquid-modal">
+        <div class="modal-header border-liquid">
+          <div>
+            <span id="detailCategory" class="mini-pill mb-2 d-inline-block"></span>
+            <h5 id="detailTitle" class="modal-title fw-bold mb-0"></h5>
+          </div>
+          <button type="button" class="btn-close modal-close-adaptive" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p id="detailDesc" class="text-muted-glass mb-3"></p>
+          <div class="liquid-subtile p-3 small d-flex flex-column gap-2">
+            <div><i class="bi bi-calendar3 me-2"></i><strong>Date &amp; Time:</strong> <span id="detailDateTime"></span></div>
+            <div><i class="bi bi-geo-alt me-2"></i><strong>Venue:</strong> <span id="detailVenue"></span></div>
+            <div><i class="bi bi-person-badge me-2"></i><strong>Coordinator:</strong> <span id="detailCoordinator"></span></div>
+            <div><i class="bi bi-people me-2"></i><strong>Seats Available:</strong> <span id="detailSeats"></span></div>
+          </div>
+        </div>
+        <div class="modal-footer border-liquid">
+          <button type="button" class="btn btn-liquid-clear rounded-pill px-4" data-bs-dismiss="modal">Close</button>
+          <button type="button" id="detailRegisterBtn" class="btn btn-liquid-primary rounded-pill px-4 ripple-btn">Register Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Register for Event Modal -->
+  <div class="modal fade" id="registerModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content liquid-modal">
+        <div class="modal-header border-liquid">
+          <h5 class="modal-title fw-bold">Register: <span id="regEventTitle" class="hero-accent"></span></h5>
+          <button type="button" class="btn-close modal-close-adaptive" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="registerForm">
+          <div class="modal-body">
+            <input type="hidden" id="regEventId" />
+            <div class="mb-3">
+              <label for="regName" class="form-label small text-muted-glass">Full Name</label>
+              <input type="text" id="regName" class="form-control liquid-input" value="Saravanapriyan K" required />
+            </div>
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label for="regNo" class="form-label small text-muted-glass">Register Number</label>
+                <input type="text" id="regNo" class="form-control liquid-input" required placeholder="e.g., 814726104018" />
+              </div>
+              <div class="col-md-6">
+                <label for="regDept" class="form-label small text-muted-glass">Department</label>
+                <select id="regDept" class="form-select liquid-input" required>
+                  <option value="CSE">CSE</option>
+                  <option value="AI&DS">AI&amp;DS</option>
+                  <option value="CSE AI&ML">CSE AI&amp;ML</option>
+                  <option value="IT">IT</option>
+                  <option value="ECE">ECE</option>
+                </select>
+              </div>
+            </div>
+            <div class="mb-2">
+              <label for="regEmail" class="form-label small text-muted-glass">College Email</label>
+              <input type="email" id="regEmail" class="form-control liquid-input" required placeholder="saravanapriyan@trp.srmtrichy.edu.in" />
+            </div>
+          </div>
+          <div class="modal-footer border-liquid">
+            <button type="button" class="btn btn-liquid-clear rounded-pill px-4" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-liquid-primary rounded-pill px-4 ripple-btn">Confirm &amp; Get Ticket</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Host New Event Modal -->
+  <div class="modal fade" id="hostEventModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content liquid-modal">
+        <div class="modal-header border-liquid">
+          <h5 class="modal-title fw-bold">Host a Campus Event</h5>
+          <button type="button" class="btn-close modal-close-adaptive" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="hostEventForm">
+          <div class="modal-body">
+            <div class="mb-3">
+              <label for="hostTitle" class="form-label small text-muted-glass">Event Title</label>
+              <input type="text" id="hostTitle" class="form-control liquid-input" required placeholder="e.g., Robotics &amp; Drone Showdown" />
+            </div>
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label for="hostCategory" class="form-label small text-muted-glass">Category</label>
+                <select id="hostCategory" class="form-select liquid-input" required>
+                  <option value="Technical">Technical</option>
+                  <option value="Workshop">Workshop</option>
+                  <option value="Cultural">Cultural</option>
+                  <option value="Sports">Sports</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label for="hostSeats" class="form-label small text-muted-glass">Total Seats</label>
+                <input type="number" id="hostSeats" class="form-control liquid-input" min="10" max="500" value="60" required />
+              </div>
+            </div>
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label for="hostDate" class="form-label small text-muted-glass">Event Date</label>
+                <input type="text" id="hostDate" class="form-control liquid-input" required placeholder="e.g., Dec 20, 2026" />
+              </div>
+              <div class="col-md-6">
+                <label for="hostVenue" class="form-label small text-muted-glass">Venue</label>
+                <input type="text" id="hostVenue" class="form-control liquid-input" required placeholder="e.g., Main Auditorium" />
+              </div>
+            </div>
+            <div class="mb-2">
+              <label for="hostDesc" class="form-label small text-muted-glass">Description</label>
+              <textarea id="hostDesc" class="form-control liquid-input" rows="2" required placeholder="Briefly describe what attendees will experience..."></textarea>
+            </div>
+          </div>
+          <div class="modal-footer border-liquid">
+            <button type="button" class="btn btn-liquid-clear rounded-pill px-4" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-liquid-primary rounded-pill px-4 ripple-btn">Publish Event</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Printable 3D Holographic Apple Wallet Event Entry Ticket Modal -->
+  <div class="modal fade" id="ticketModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content liquid-modal">
+        <div class="modal-header border-liquid">
+          <h5 class="modal-title fw-bold">
+            <i class="bi bi-wallet2 me-2"></i>Digital Event Entry Ticket
+          </h5>
+          <button type="button" class="btn-close modal-close-adaptive" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div id="printableTicket" class="wallet-ticket tilt-card p-4">
+            <div class="ticket-holo-sheen" aria-hidden="true"></div>
+            <div class="d-flex justify-content-between align-items-start mb-4 position-relative">
+              <div>
+                <div class="small text-uppercase opacity-75 fw-semibold" style="letter-spacing: 0.12em;">
+                  EventSphere • SRM TRP
+                </div>
+                <h5 id="ticketEventTitle" class="fw-bold mb-0 mt-1"></h5>
+              </div>
+              <span class="ticket-status-pill">VERIFIED</span>
+            </div>
+
+            <div class="row g-3 mb-4 small position-relative">
+              <div class="col-6">
+                <div class="opacity-75" style="font-size: 0.68rem;">ATTENDEE</div>
+                <div id="ticketAttendee" class="fw-semibold fs-6"></div>
+              </div>
+              <div class="col-6">
+                <div class="opacity-75" style="font-size: 0.68rem;">DEPARTMENT</div>
+                <div id="ticketDept" class="fw-semibold fs-6"></div>
+              </div>
+              <div class="col-6">
+                <div class="opacity-75" style="font-size: 0.68rem;">DATE &amp; VENUE</div>
+                <div id="ticketVenue" class="fw-semibold"></div>
+              </div>
+              <div class="col-6">
+                <div class="opacity-75" style="font-size: 0.68rem;">REGISTER NO.</div>
+                <div id="ticketRegNo" class="fw-semibold"></div>
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center pt-3 border-top border-white border-opacity-25 position-relative">
+              <div>
+                <div class="opacity-75" style="font-size: 0.66rem;">TICKET ID</div>
+                <div id="ticketCode" class="fw-mono small fw-semibold"></div>
+              </div>
+              <i class="bi bi-qr-code fs-1"></i>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer border-liquid">
+          <button type="button" class="btn btn-liquid-clear rounded-pill px-4" data-bs-dismiss="modal">Close</button>
+          <button type="button" id="printTicketBtn" class="btn btn-liquid-primary rounded-pill px-4 ripple-btn">
+            <i class="bi bi-printer me-1"></i> Print / Save PDF
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- My Events Liquid Offcanvas Drawer -->
+  <div class="offcanvas offcanvas-end liquid-offcanvas" tabindex="-1" id="myEventsDrawer">
+    <div class="offcanvas-header border-bottom border-liquid">
+      <h5 class="offcanvas-title fw-bold d-flex align-items-center gap-2">
+        <i class="bi bi-ticket-perforated-fill"></i> My Events
+      </h5>
+      <button type="button" class="btn-close modal-close-adaptive" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div class="liquid-subtile p-3 mb-4 d-flex align-items-center gap-3">
+        <div class="bento-icon flex-shrink-0" style="width: 44px; height: 44px; font-size: 0.95rem;">
+          <span class="fw-bold">SK</span>
+        </div>
+        <div>
+          <div class="fw-semibold">Saravanapriyan K</div>
+          <div class="small text-muted-glass">SRM TRP Engineering College</div>
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <h6 class="eyebrow-tag mb-3">REGISTERED TICKETS</h6>
+        <div id="myTicketsList"></div>
+      </div>
+
+      <div>
+        <h6 class="eyebrow-tag mb-3">SAVED / BOOKMARKED</h6>
+        <div id="mySavedList"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
